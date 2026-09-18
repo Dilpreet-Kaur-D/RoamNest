@@ -30,6 +30,7 @@ const User = require("./models/user.js");
 
 
 //-------------------------------------------
+const homeController = require("./controller/home.js");
 const listingRouter = require("./Routes/listing.js");
 const reviewRouter = require("./Routes/review.js");
 const userRouter = require("./Routes/user.js");
@@ -124,12 +125,30 @@ app.use((req, res, next) => {
 // });
 
 //-----------------------------------------------
+// Footer
+app.get("/privacy", (req, res) => {
+    res.render("privacy.ejs");
+});
+
+app.get("/terms", (req, res) => {
+    res.render("terms.ejs");
+});
+
+// Home route
+app.get("/", homeController.home);
+
+
 //links for Routes
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
 //-----------------------------------------------
+
+
 //Middlewares
+
+
+
 //Page not Found
 app.use((req, res, next) => {
   next(new ExpressError(404, "Page not Found!"));

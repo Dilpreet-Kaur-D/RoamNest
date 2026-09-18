@@ -9,17 +9,34 @@ module.exports.listingSchema = Joi.object({
 
         description: Joi.string().required(),
 
+        category: Joi.string()
+            .valid(
+                "Trending",
+                "Iconic Cities",
+                "Homes",
+                "Mountains",
+                "Castles",
+                "Farms",
+                "Beach",
+                "Amazing Pools",
+                "Camping",
+                "Arctic",
+                "Desert"
+            )
+            .required(),
+            
         location: Joi.string().required(),
 
         country: Joi.string().required(),
 
         price: Joi.number().required().min(0),
 
-    //     image: Joi.object({
-    //          filename: Joi.string().allow("", null),
-    //         url:Joi.string().allow("", null)
-    // }).required()
-}).required()});
+        //     image: Joi.object({
+        //          filename: Joi.string().allow("", null),
+        //         url:Joi.string().allow("", null)
+        // }).required()
+    }).required()
+});
 
 module.exports.reviewSchema = Joi.object({
     review: Joi.object({

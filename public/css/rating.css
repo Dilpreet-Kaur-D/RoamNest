@@ -193,4 +193,18 @@
 .starability-slot > input:focus ~ label {
   -webkit-transition: background-position .7s;
   transition: background-position .7s;
+
+  /* Responsive review stars */
+.starability-result {
+    max-width: 100%;
+}
+
+@media (max-width: 576px) {
+    .starability-result {
+        transform: scale(0.8);
+        transform-origin: left center;
+        margin: 5px 0;
+    }
+}
+
 }

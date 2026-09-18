@@ -1,55 +1,220 @@
 <style>
-  .btn-search{
+  .btn-search {
     background-color: #fe424d;
     color: white;
     border-radius: 25px;
-    padding:0 1rem 0 1rem ;
+    padding: 0 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    white-space: nowrap;
   }
-  .btn-search:hover{
+
+  .btn-search:hover {
     background-color: #fe424d;
     color: white;
   }
-  .btn-search i{
-    display: inline;
-    margin-right: 0.5rem;
+
+  .btn-search i {
+    margin-right: 0;
   }
-  .search-input{
+
+  .search-input {
     border-radius: 25px;
-    padding:0.5rem 3rem 0.5rem 3rem ;
+    padding: 0.5rem 1.5rem;
+  }
+
+  /* Mobile search hidden by default */
+  .mobile-search {
+    display: none;
+  }
+
+
+  /* =========================
+     MOBILE NAVBAR
+     ========================= */
+
+  @media (max-width: 767px) {
+
+    nav.navbar .container-fluid {
+      flex-wrap: wrap;
+    }
+
+    .navbar-brand {
+      flex-shrink: 0;
+      margin-right: 0.5rem;
+    }
+
+    /* Mobile search between logo and hamburger */
+    .mobile-search {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      margin: 0 0.5rem;
+    }
+
+    .mobile-search form {
+      width: 100%;
+    }
+
+    .mobile-search .search-input {
+      min-width: 0;
+      width: 100%;
+      padding: 0.5rem 0.8rem;
+    }
+
+    .mobile-search .btn-search {
+      width: 45px;
+      height: 42px;
+      padding: 0;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .mobile-search .btn-search i {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Hide only the word "Search" on mobile */
+    .mobile-search .search-text {
+      display: none;
+    }
+
+    .navbar-toggler {
+      flex-shrink: 0;
+    }
+
+    /* Menu opens below */
+    .navbar-collapse {
+      flex-basis: 100%;
+      background-color: white;
+      padding: 1rem 0;
+    }
+
+    .navbar-nav {
+      width: 100%;
+    }
+
+    .navbar-nav.ms-auto {
+      margin-left: 0 !important;
+    }
+
+    .navbar-nav .nav-link {
+      padding: 0.6rem 0;
+    }
+
+    /* Hide desktop search */
+    .desktop-search {
+      display: none !important;
+    }
   }
 </style>
 
+
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+
   <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-brands fa-airbnb"></i></a>
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="/">
+      <i class="fa-brands fa-airbnb"></i>
+    </a>
+
+
+    <!-- Mobile Search -->
     
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" >
+<% if (typeof isHomePage === "undefined" || !isHomePage) { %>
+    <div class="mobile-search">
+        <form class="d-flex" action="/listings" method="GET">
+            <input class="form-control me-2 search-input" type="search" name="q"
+                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                placeholder="Search destinations"
+                aria-label="Search destinations">
+
+            <input type="hidden" name="category"
+                value="<%= typeof selectedCategory !== 'undefined' ? selectedCategory : '' %>">
+
+            <button class="btn btn-search" type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span class="search-text">Search</span>
+            </button>
+        </form>
+    </div>
+<% } %>
+
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
       <span class="navbar-toggler-icon"></span>
     </button>
+
+
+    <!-- Navbar Menu -->
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">        
-        <a class="nav-link" href="/listings">Explore</a>
-               
+
+      <!-- Left side -->
+      <div class="navbar-nav">
+
+        <a class="nav-link" href="/listings">
+          Explore
+        </a>
+
       </div>
-      <div class="navbar-nav ms-auto">
-    <form class="d-flex">
-      <input class="form-control me-2 search-input" type="search" placeholder="Search destinations" >
-      <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-    </form>
-  </div>
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">Become a host</a>
-        <!-- here req.user is method of passport which gives info about user -->
-        <% if (!currUser) { %>
-         <a class="nav-link"  href="/signup"><b>Sign up</b></a>
-        <a class="nav-link" href="/login"><b>Log in</b></a>
-        <% } %>
-        <% if (currUser) { %>
-         <a class="nav-link" href="/logout"><b>Log out</b></a>
-        <% } %>
-        
-        
-      </div>
+
+
+     <!-- Desktop Search -->
+<% if (typeof isHomePage === "undefined" || !isHomePage) { %>
+    <div class="navbar-nav ms-auto desktop-search">
+        <form class="d-flex" action="/listings" method="GET">
+            <input class="form-control me-2 search-input" type="search" name="q"
+                value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                placeholder="Search destinations"
+                aria-label="Search destinations">
+
+            <input type="hidden" name="category"
+                value="<%= typeof selectedCategory !== 'undefined' ? selectedCategory : '' %>">
+
+            <button class="btn btn-search" type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span class="search-text">Search</span>
+            </button>
+        </form>
     </div>
+<% } %>
+
+      <!-- Right side -->
+      <div class="navbar-nav ms-auto">
+
+        <a class="nav-link" href="/listings/new">
+          Become a host
+        </a>
+
+        <% if (!currUser) { %>
+
+          <a class="nav-link" href="/signup">
+            <b>Sign up</b>
+          </a>
+
+          <a class="nav-link" href="/login">
+            <b>Log in</b>
+          </a>
+
+          <% } %>
+
+            <% if (currUser) { %>
+
+              <a class="nav-link" href="/logout">
+                <b>Log out</b>
+              </a>
+
+              <% } %>
+
+      </div>
+
+    </div>
+
   </div>
+
 </nav>

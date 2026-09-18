@@ -1,8 +1,8 @@
 <% layout("/layouts/boilerplate") -%>
-<script>
+    <script>
     const listing = <%- JSON.stringify(listing) %>;
-  
 </script>
+
     <div class="row">
         <div class="col-8 offset-3 mt-3">
             <h3>
@@ -38,7 +38,7 @@
                 </p>
             </div>
 
-            <% if (currUser && listing.owner._id.equals(currUser._id)) { %>
+            <% if (currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
                 <div class="btns d-flex justify-content-start gap-3 my-3">
                     <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark add-btn">Edit</a>
 
@@ -97,7 +97,7 @@
                         <div class="row">
                             <h5 class="mb-4">All Reviews</h5>
                             <% for( review of listing.reviews ) { %>
-                                <div class="card col-5 ms-3 mb-3">
+                                <div class="card col-lg-5 col-md-5 col-12 ms-3 mb-3">
                                     <div class="card-body">
                                         <b class="card-title">@<%= review.author.username %></b>
                                         <p class="starability-result card-text" data-rating=<%=review.rating %>></p>
@@ -107,10 +107,12 @@
                                         </p>
 
                                     </div>
-                                    <form method="post"
-                                        action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-                                        <button class="btn btn-sm btn-dark mb-3 mt-2">Delete</button>
-                                    </form>
+                                    <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
+                                        <form method="post"
+                                            action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                            <button class="btn btn-sm btn-dark mb-3 mt-2">Delete</button>
+                                        </form>
+                                        <% } %>
 
                                 </div>
                                 <% } %>
@@ -119,11 +121,14 @@
 
         </div>
         <div class="col-6 offset-3 mt-3">
-            <h4 class="mb-4">Where you'll be</h4>
-            <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-                integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-            <div id="map" ></div>
-            
-        </div>
+    <h4 class="mb-4">Where you'll be</h4>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <div id="map"></div>
+</div>
     </div>
     <script src="/js/map.js"></script>

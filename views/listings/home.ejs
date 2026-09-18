@@ -1,0 +1,254 @@
+<% layout("/layouts/boilerplate") -%>
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+    <div class="home-hero-content">
+
+        <span class="hero-badge">
+            ✨ Discover your next escape
+        </span>
+
+        <h1>
+            Find a place<br>
+            <span>worth travelling to.</span>
+        </h1>
+
+        <p>
+            Discover beautiful stays and destinations with RoamNest.
+        </p>
+
+        <form action="/listings" method="get" class="hero-search">
+            <input
+                type="text"
+                name="q"
+                placeholder="Where do you want to go?"
+                autocomplete="off"
+            >
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+            </button>
+        </form>
+
+        <div class="hero-links">
+            <a href="/listings">Explore all stays</a>
+            <span>•</span>
+            <a href="#categories">Explore categories</a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="home-section" id="categories">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-label">EXPLORE</p>
+            <h2>Find your kind of stay</h2>
+        </div>
+
+        <a href="/listings" class="section-link">
+            View all
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="category-grid">
+
+        <a href="/listings?category=Trending" class="category-card">
+            <div class="category-icon">🔥</div>
+            <span>Trending</span>
+        </a>
+
+        <a href="/listings?category=Iconic%20Cities" class="category-card">
+            <div class="category-icon">🏙️</div>
+            <span>Iconic Cities</span>
+        </a>
+
+        <a href="/listings?category=Homes" class="category-card">
+            <div class="category-icon">🏡</div>
+            <span>Homes</span>
+        </a>
+
+        <a href="/listings?category=Mountains" class="category-card">
+            <div class="category-icon">🏔️</div>
+            <span>Mountains</span>
+        </a>
+
+        <a href="/listings?category=Castles" class="category-card">
+            <div class="category-icon">🏰</div>
+            <span>Castles</span>
+        </a>
+
+        <a href="/listings?category=Farms" class="category-card">
+            <div class="category-icon">🌾</div>
+            <span>Farms</span>
+        </a>
+
+        <a href="/listings?category=Beach" class="category-card">
+            <div class="category-icon">🏖️</div>
+            <span>Beach</span>
+        </a>
+
+        <a href="/listings?category=Amazing%20Pools" class="category-card">
+            <div class="category-icon">🏊</div>
+            <span>Amazing Pools</span>
+        </a>
+
+        <a href="/listings?category=Camping" class="category-card">
+            <div class="category-icon">🏕️</div>
+            <span>Camping</span>
+        </a>
+
+        <a href="/listings?category=Arctic" class="category-card">
+            <div class="category-icon">❄️</div>
+            <span>Arctic</span>
+        </a>
+
+        <a href="/listings?category=Desert" class="category-card">
+            <div class="category-icon">🏜️</div>
+            <span>Desert</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ROAMNEST PICKS -->
+<section class="home-section featured-section">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="section-label">ROAMNEST PICKS</p>
+            <h2>Places you might love</h2>
+        </div>
+
+        <a href="/listings" class="section-link">
+            Explore stays
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+    <% if (featuredListings.length > 0) { %>
+
+        <div class="featured-grid">
+
+            <% featuredListings.forEach(listing => { %>
+
+                <a
+                    href="/listings/<%= listing._id %>"
+                    class="featured-card"
+                >
+
+                    <div class="featured-image-wrapper">
+
+                        <img
+                            src="<%= listing.image.url %>"
+                            alt="<%= listing.title %>"
+                            class="featured-image"
+                        >
+
+                        <% if (listing.category) { %>
+
+                            <span class="featured-category">
+                                <%= listing.category %>
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <div class="featured-info">
+
+                        <div class="featured-title-row">
+
+                            <h3>
+                                <%= listing.title %>
+                            </h3>
+
+                            <span class="featured-arrow">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </span>
+
+                        </div>
+
+
+                        <p class="featured-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <%= listing.location %>,
+                            <%= listing.country %>
+
+                        </p>
+
+
+                        <p class="featured-price">
+
+                            ₹<%= listing.price.toLocaleString("en-IN") %>
+
+                            <span>/ night</span>
+
+                        </p>
+
+                    </div>
+
+                </a>
+
+            <% }) %>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="empty-featured">
+
+            <h3>No stays available yet</h3>
+
+            <p>
+                Come back soon to discover new places.
+            </p>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="home-cta">
+
+    <div>
+
+        <p class="section-label">
+            YOUR NEXT ADVENTURE
+        </p>
+
+        <h2>
+            Where will you roam next?
+        </h2>
+
+        <p>
+            Discover your next stay with RoamNest.
+        </p>
+
+        <a href="/listings" class="cta-button">
+
+            Explore RoamNest
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>

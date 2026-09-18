@@ -4,8 +4,34 @@ const ExpressError = require("../utils/expressError.js");
 
 
 module.exports.index = async (req, res) => {
-  const allListings = await Listing.find({});
-  res.render("listings/index.ejs", { allListings });
+    const { q, category } = req.query;
+
+    let filter = {};
+
+    // Search filter
+    if (q && q.trim()) {
+        const searchTerm = q.trim();
+
+        filter.$or = [
+            { title: { $regex: searchTerm, $options: "i" } },
+            { location: { $regex: searchTerm, $options: "i" } },
+            { country: { $regex: searchTerm, $options: "i" } },
+            { description: { $regex: searchTerm, $options: "i" } }
+        ];
+    }
+
+    // Category filter
+    if (category && category.trim()) {
+        filter.category = category.trim();
+    }
+
+    const allListings = await Listing.find(filter);
+
+    res.render("listings/index.ejs", {
+        allListings,
+        searchQuery: q || "",
+        selectedCategory: category || ""
+    });
 };
 
 module.exports.renderNewForm = (req, res) => {

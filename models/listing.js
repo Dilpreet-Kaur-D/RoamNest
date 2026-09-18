@@ -30,6 +30,27 @@ const listingSchema = new Schema({
     },
     location: String,
     country: String,
+    country: String,
+
+    category: {
+        type: String,
+        // enum means your category can only be one of the categories we have decided.
+        enum: [
+            "Trending",
+            "Iconic Cities",
+            "Homes",
+            "Mountains",
+            "Castles",
+            "Farms",
+            "Beach",
+            "Amazing Pools",
+            "Camping",
+            "Arctic",
+            "Desert"
+        ],
+          required: true
+    },
+
     reviews: [
         {
             type: Schema.Types.ObjectId,
