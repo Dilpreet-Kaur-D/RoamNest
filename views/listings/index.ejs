@@ -297,11 +297,13 @@
 
                                                 <br>
 
-                                                &#8377;<%= listing.price.toLocaleString("en-IN") %>/night
+                                                <span class="listing-price" data-base-price="<%= listing.price %>">
+                                                    &#8377;<%= listing.price.toLocaleString("en-IN") %>/night
+                                                </span>
 
-                                                    <i class="tax-info">
-                                                        &nbsp;+18% GST
-                                                    </i>
+                                                <i class="tax-info">
+                                                    &nbsp;(incl. 18% GST)
+                                                </i>
 
                                             </p>
 
@@ -318,20 +320,27 @@
                         <% } %>
 
                             <script>
-                                let taxSwitch = document.getElementById("flexSwitchCheckDefault");
-                                taxSwitch.addEventListener("click", () => {
-                                    console.log("clicked");
-                                    let taxInfo = document.getElementsByClassName("tax-info");
-                                    console.log(taxInfo);
-                                    for (info of taxInfo) {
-                                        if (info.style.display != "inline") {
-                                            info.style.display = "inline"
-                                        } else {
-                                            info.style.display = "none"
-                                        }
+                                const taxSwitch = document.getElementById("flexSwitchCheckDefault");
 
-                                    }
-                                })
+                                taxSwitch.addEventListener("change", () => {
+                                    const prices = document.querySelectorAll(".listing-price");
+                                    const taxInfo = document.querySelectorAll(".tax-info");
+
+                                    prices.forEach(price => {
+                                        const basePrice = Number(price.dataset.basePrice);
+
+                                        const finalPrice = taxSwitch.checked
+                                            ? Math.round(basePrice * 1.18)
+                                            : basePrice;
+
+                                        price.innerHTML =
+                                            `&#8377;${finalPrice.toLocaleString("en-IN")}/night`;
+                                    });
+
+                                    taxInfo.forEach(info => {
+                                        info.style.display = taxSwitch.checked ? "inline" : "none";
+                                    });
+                                });
 
                                 const categoryFilters = document.getElementById("category-filters");
                                 const categoryArrow = document.querySelector(".category-arrow");
